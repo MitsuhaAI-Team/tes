@@ -40,6 +40,10 @@ public/
     grade11.html  Original Sinhala Grade 11 practicals and animated stage engine
 ```
 
+## Build compatibility note
+
+- The liquid-pressure jet animation uses `strokeDashoffset` keyframes rather than animating SVG `pathLength`. This avoids the Framer Motion / TypeScript target-type conflict reported by some CI builds while preserving the moving-water effect.
+
 ## Notes
 
 - The React app shell uses React, TypeScript, Tailwind CSS, Framer Motion and Lucide React.
