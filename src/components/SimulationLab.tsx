@@ -157,7 +157,7 @@ function PressureScene({ value, running, speed }: { value: number; running: bool
     <path d={`M 255 ${waterTop + 12} Q 325 ${waterTop + 3} 400 ${waterTop + 12} T 550 ${waterTop + 12}`} stroke="#a6edff" strokeWidth="4" fill="none" />
     {[180,270,360].map((y,i) => <g key={i}>
       <circle cx="560" cy={y} r="8" fill="#d5faff" stroke="#74dfff" strokeWidth="3" />
-      <motion.path d={`M 570 ${y} Q ${630 + i * 22} ${y + 4} ${610 + jetLengths[i] * (.4 + value / 130)} ${y + 28 + i * 12}`} fill="none" stroke="#76dfff" strokeWidth={5 + i * 1.6} strokeLinecap="round" animate={running ? { opacity: [.55, 1, .55], pathLength: [.82, 1, .82] } : { opacity: .42, pathLength: .7 }} transition={{ duration: (2.2 + i * .4) / speed, repeat: running ? Infinity : 0 }} />
+      <motion.path d={`M 570 ${y} Q ${630 + i * 22} ${y + 4} ${610 + jetLengths[i] * (.4 + value / 130)} ${y + 28 + i * 12}`} fill="none" stroke="#76dfff" strokeWidth={5 + i * 1.6} strokeLinecap="round" strokeDasharray="12 10" animate={running ? { opacity: [.55, 1, .55], strokeDashoffset: [0, -44, 0] } : { opacity: .42, strokeDashoffset: 0 }} transition={{ duration: (2.2 + i * .4) / speed, repeat: running ? Infinity : 0 }} />
     </g>)}
     <path d="M 220 410 H 600" stroke="#9fbdc6" strokeOpacity=".35" strokeWidth="4" />
     <text x="270" y="86" fill="#bfeeff" fontSize="15">WATER LEVEL</text><text x="646" y="196" fill="#a4eaff" fontSize="14">GREATER DEPTH</text>
